@@ -33,14 +33,6 @@ import ObfuscatedEmail from '../../components/ObfuscatedEmail.astro';
 </section>
 
 <section class="home-section">
-  <div class="home-section__header">
-    <h2>News &amp; Newsletter</h2>
-    <a href="/news/" class="home-section__more">All news &rarr;</a>
-  </div>
-  <SubstackNews limit={4} showSubscribe={true} />
-</section>
-
-<section class="home-section">
   <h2>Connect</h2>
   <p>
     Follow along for daily brewing notes, dial-in tips, and coffee education, or get in touch directly.
@@ -49,4 +41,12 @@ import ObfuscatedEmail from '../../components/ObfuscatedEmail.astro';
     <SocialLinks />
     <ObfuscatedEmail user="brad" domain="seventhseal.co.uk" subject="Brew with Brad" />
   </div>
+</section>
+
+<section class="home-section">
+  <div class="home-section__header">
+    <h2>Subscribe</h2>
+    <a href="/news/" class="home-section__more">All news &rarr;</a>
+  </div>
+  <SubstackNews limit={4} showSubscribe={true} />
 </section>
