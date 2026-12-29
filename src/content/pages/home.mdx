@@ -1,0 +1,40 @@
+---
+title: Brew with Brad
+slug: home
+description: Speciality coffee educator - Brew better, Know better - enjoy better.
+---
+
+import SubstackNews from '../../components/SubstackNews.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+import ObfuscatedEmail from '../../components/ObfuscatedEmail.astro';
+
+<section class="home-hero">
+  <p class="home-hero__eyebrow">Speciality coffee educator</p>
+  <h1 class="home-hero__title">Brew with Brad</h1>
+  <p class="home-hero__tagline">
+    Brew better, Know better - enjoy better.
+  </p>
+  <div class="home-hero__actions">
+    <a href="/about/" class="home-hero__cta">About Brad</a>
+    <a href="/gallery/" class="home-hero__cta home-hero__cta--secondary">View Gallery</a>
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="home-section__header">
+    <h2>News &amp; Newsletter</h2>
+    <a href="/news/" class="home-section__more">All news &rarr;</a>
+  </div>
+  <SubstackNews limit={4} showSubscribe={true} />
+</section>
+
+<section class="home-section">
+  <h2>Connect</h2>
+  <p>
+    Follow along for daily brewing notes, dial-in tips, and coffee education, or get in touch directly.
+  </p>
+  <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1rem;">
+    <SocialLinks />
+    <ObfuscatedEmail user="brad" domain="seventhseal.co.uk" subject="Brew with Brad" />
+  </div>
+</section>

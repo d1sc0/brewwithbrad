@@ -1,0 +1,98 @@
+/* Home page styles */
+.home-hero {
+  padding: 1.5rem 0 2rem;
+  border-bottom: 1px solid var(--color-line);
+  margin-bottom: 2rem;
+}
+
+.home-hero__eyebrow {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  font-weight: 600;
+  margin: 0 0 0.75rem 0;
+}
+
+.home-hero__title {
+  margin: 0 0 1rem 0;
+}
+
+.home-hero__tagline {
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  color: var(--color-muted);
+  margin: 0 0 1.5rem 0;
+  max-width: 50ch;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.home-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  background-color: var(--color-text);
+  color: var(--color-page);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.home-hero__cta:hover,
+.home-hero__cta:focus-visible {
+  background-color: var(--color-accent);
+  color: var(--color-page);
+  transform: translateY(-1px);
+}
+
+.home-hero__cta--secondary {
+  background-color: transparent;
+  color: var(--color-link);
+  border: 1.5px solid var(--color-link);
+}
+
+.home-hero__cta--secondary:hover,
+.home-hero__cta--secondary:focus-visible {
+  background-color: var(--color-link);
+  color: var(--color-page);
+}
+
+.home-section {
+  margin: 2.5rem 0;
+}
+
+.home-section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.home-section__header h2 {
+  margin: 0;
+}
+
+.home-section__more {
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-section__more:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) and (orientation: landscape) {
+  .home-hero {
+    padding: 2.5rem 0 2.5rem;
+  }
+}

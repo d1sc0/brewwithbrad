@@ -1,0 +1,26 @@
+---
+import '../styles/footer.css';
+import footerLinks from '../content/footer-nav.json';
+import siteSettings from '../content/site-settings.json';
+---
+
+<footer id="footer">
+  <section class="footer content-padding">
+    <ul class="footer__list">
+      {
+        Array.isArray(footerLinks.links) &&
+          footerLinks.links.map(
+            link =>
+              !link.label?.startsWith('#') && (
+                <li>
+                  <a href={link.url}>{link.label}</a>
+                </li>
+              ),
+          )
+      }
+    </ul>
+    <p class="footer__copyright">
+      © {new Date().getFullYear()} {siteSettings.siteTitle}
+    </p>
+  </section>
+</footer>

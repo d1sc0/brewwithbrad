@@ -1,0 +1,145 @@
+/* Substack news overview and subscription styles */
+.substack-subscribe {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.substack-subscribe__title {
+  margin: 0 0 0.4rem 0;
+  font-size: 1.25rem;
+}
+
+.substack-subscribe__desc {
+  margin: 0 0 1.1rem 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.substack-subscribe__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 32rem;
+}
+
+.substack-subscribe__input {
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--color-page);
+  border: 1.5px solid var(--color-line);
+  border-radius: 8px;
+}
+
+.substack-subscribe__input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+  border-color: var(--color-accent);
+}
+
+.substack-subscribe__button {
+  padding: 0.7rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-page);
+  background-color: var(--color-text);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.substack-subscribe__button:hover,
+.substack-subscribe__button:focus-visible {
+  background-color: var(--color-accent);
+}
+
+.substack-subscribe__status {
+  margin: 0.6rem 0 0 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.substack-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
+}
+
+.substack-list__card {
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 1.25rem;
+  background-color: var(--color-page);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.substack-list__card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.substack-list__date {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  margin-bottom: 0.35rem;
+}
+
+.substack-list__title {
+  margin: 0 0 0.45rem 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.substack-list__title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.substack-list__title a:hover {
+  color: var(--color-accent);
+}
+
+.substack-list__excerpt {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.substack-empty {
+  padding: 1.25rem;
+  border: 1px dashed var(--color-line);
+  border-radius: 10px;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 768px) and (orientation: landscape) {
+  .substack-subscribe__form {
+    flex-direction: row;
+  }
+
+  .substack-subscribe__input {
+    flex: 1;
+  }
+
+  .substack-subscribe__button {
+    flex-shrink: 0;
+  }
+
+  .substack-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}

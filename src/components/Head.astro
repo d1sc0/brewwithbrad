@@ -1,0 +1,107 @@
+---
+import { SEO } from 'astro-seo';
+import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import siteSettings from '../content/site-settings.json';
+
+const { frontmatter, pageMeta } = Astro.props;
+const siteURL = (Astro.site?.toString() || siteSettings.siteUrl || '').replace(/\/$/, '');
+
+const urlPath = Astro.url?.pathname?.replace(/\/$/, '') || '';
+const urlId = frontmatter?.slug || urlPath.split('/').pop() || 'index';
+
+const isHomePage = urlId === 'index' || urlId === 'home' || urlPath === '';
+const isAboutPage = urlId === 'about' || urlPath === '/about';
+
+const rawTitle = frontmatter?.title || pageMeta?.title || '';
+let title = `${siteSettings.siteTitle} - ${siteSettings.tagline}`;
+if (!isHomePage && rawTitle) {
+  title = `${rawTitle} | ${siteSettings.siteTitle}`;
+}
+
+const description =
+  frontmatter?.description || pageMeta?.description || siteSettings.description;
+const noindex = Boolean(frontmatter?.noindex || pageMeta?.noindex);
+const canonicalUrl = `${siteURL}${Astro.url?.pathname || '/'}`;
+
+const sameAs = [siteSettings.instagramUrl, siteSettings.substackUrl].filter(
+  (url): url is string => Boolean(url && url.startsWith('http')),
+);
+
+const personEntity = {
+  '@type': 'Person',
+  '@id': `${siteURL}/#person`,
+  name: 'Brad',
+  alternateName: 'Brew with Brad',
+  url: siteURL,
+  jobTitle: 'Speciality Coffee Educator & Barista',
+  email: `mailto:${siteSettings.email}`,
+  sameAs,
+};
+
+const jsonLd =
+  isHomePage || isAboutPage
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+          personEntity,
+          {
+            '@type': isHomePage ? 'WebSite' : 'ProfilePage',
+            '@id': canonicalUrl,
+            url: canonicalUrl,
+            name: title,
+            description,
+            about: { '@id': `${siteURL}/#person` },
+            mainEntity: { '@id': `${siteURL}/#person` },
+          },
+        ],
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        headline: title,
+        description,
+        author: { '@id': `${siteURL}/#person` },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+      };
+---
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href={canonicalUrl} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="generator" content={Astro.generator} />
+  <link
+    rel="preload"
+    href={interLatinWoff2}
+    as="font"
+    type="font/woff2"
+    crossorigin="anonymous"
+  />
+  <SEO
+    title={title}
+    description={description}
+    noindex={noindex}
+    nofollow={noindex}
+    openGraph={{
+      basic: {
+        title,
+        type: 'website',
+        image: `${siteURL}/favicon.svg`,
+      },
+      optional: {
+        description,
+        siteName: siteSettings.siteTitle,
+      },
+    }}
+    twitter={{
+      card: 'summary',
+      title,
+      description,
+    }}
+  />
+</head>

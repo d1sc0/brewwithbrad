@@ -1,0 +1,16 @@
+---
+import MarkdownPageLayout from '../layouts/MarkdownPageLayout.astro';
+import { getEntry, render } from 'astro:content';
+
+const notFound = await getEntry('pages', 'not-found');
+const { Content } = notFound ? await render(notFound) : { Content: null };
+const pageMeta = {
+  title: notFound?.data.title || 'Page Not Found',
+  description: notFound?.data.description,
+  noindex: true,
+};
+---
+
+<MarkdownPageLayout frontmatter={notFound?.data} pageMeta={pageMeta}>
+  {Content && <Content />}
+</MarkdownPageLayout>

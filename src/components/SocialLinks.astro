@@ -1,0 +1,55 @@
+---
+import { Icon } from 'astro-icon/components';
+import '../styles/social-links.css';
+import socialLinks from '../content/social-links.json';
+
+interface SocialLinkItem {
+  label?: string;
+  url: string;
+  icon: string;
+  aria?: string;
+}
+
+interface Props {
+  iconSize?: string;
+  spacing?: string;
+  icons?: string[];
+  showLabels?: boolean;
+}
+
+const {
+  iconSize = '1.15rem',
+  spacing = '0.75rem',
+  icons = [],
+  showLabels = true,
+} = Astro.props as Props;
+
+const links: SocialLinkItem[] = Array.isArray(socialLinks.links)
+  ? (socialLinks.links as SocialLinkItem[]).filter(
+      link =>
+        link.url &&
+        link.url !== '#' &&
+        !link.label?.startsWith('#'),
+    )
+  : [];
+
+const filteredLinks =
+  icons.length > 0 ? links.filter(link => icons.includes(link.icon)) : links;
+---
+
+<div class="social-links" style={`--social-links-size:${iconSize};--social-links-gap:${spacing};`}>
+  {
+    filteredLinks.map(link => (
+      <a
+        href={link.url}
+        class="social-links__item"
+        rel={link.url.startsWith('http') ? 'me noopener noreferrer' : undefined}
+        target={link.url.startsWith('http') ? '_blank' : undefined}
+        aria-label={link.aria ?? `Link to ${link.label ?? link.icon}`}
+      >
+        <Icon name={link.icon} class="social-links__icon" aria-hidden="true" />
+        {showLabels && link.label && <span>{link.label}</span>}
+      </a>
+    ))
+  }
+</div>

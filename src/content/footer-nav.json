@@ -1,0 +1,9 @@
+{
+  "links": [
+    { "label": "Home", "url": "/" },
+    { "label": "About", "url": "/about/" },
+    { "label": "News", "url": "/news/" },
+    { "label": "Gallery", "url": "/gallery/" },
+    { "label": "Contact", "url": "/contact/" }
+  ]
+}

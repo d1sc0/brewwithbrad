@@ -1,0 +1,53 @@
+---
+import Head from '../components/Head.astro';
+import Navigation from '../components/Navigation.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Footer from '../components/Footer.astro';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+
+const { frontmatter, pageMeta } = Astro.props;
+---
+
+<html lang="en">
+  <Head frontmatter={frontmatter} pageMeta={pageMeta} />
+  <body>
+    <script is:inline>
+      if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+      }
+    </script>
+    <div class="container">
+      <Navigation />
+      <main>
+        <Breadcrumbs frontmatter={frontmatter} pageMeta={pageMeta} />
+        <slot />
+        <p class="toplink content-padding">
+          <a href="#top" aria-label="Back to top">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 19V7"></path>
+              <path d="M6 12l6-6 6 6"></path>
+              <path d="M5 4h14"></path>
+            </svg>
+          </a>
+        </p>
+      </main>
+      <Footer />
+      <script>
+        import '../scripts/menu.js';
+        import '../scripts/darkmode.js';
+      </script>
+    </div>
+  </body>
+</html>

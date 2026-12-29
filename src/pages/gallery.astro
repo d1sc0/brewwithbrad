@@ -1,0 +1,18 @@
+---
+import MarkdownPageLayout from '../layouts/MarkdownPageLayout.astro';
+import { getEntry, render } from 'astro:content';
+import '../styles/photos.css';
+
+const gallery = await getEntry('pages', 'gallery');
+const { Content } = gallery ? await render(gallery) : { Content: null };
+const pageMeta = {
+  title: gallery?.data.title || 'Gallery',
+  description: gallery?.data.description,
+};
+---
+
+<MarkdownPageLayout frontmatter={gallery?.data} pageMeta={pageMeta}>
+  <div class="photos-page-content">
+    {Content && <Content />}
+  </div>
+</MarkdownPageLayout>

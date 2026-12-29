@@ -1,0 +1,121 @@
+---
+import '../styles/substack-news.css';
+import siteSettings from '../content/site-settings.json';
+import substackData from '../data/substack.json';
+
+interface Props {
+  limit?: number;
+  showSubscribe?: boolean;
+}
+
+interface SubstackPost {
+  title: string;
+  link: string;
+  pubDate: string;
+  excerpt?: string;
+}
+
+const { limit, showSubscribe = true } = Astro.props as Props;
+
+const substackUrl = (siteSettings.substackUrl || '').trim().replace(/\/+$/, '');
+const hasSubstack = substackUrl.startsWith('http');
+
+const allPosts: SubstackPost[] = Array.isArray(substackData.posts)
+  ? (substackData.posts as SubstackPost[])
+  : [];
+
+const posts = typeof limit === 'number' ? allPosts.slice(0, limit) : allPosts;
+
+function formatDate(dateStr: string): string {
+  try {
+    return new Date(dateStr).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  } catch {
+    return dateStr;
+  }
+}
+---
+
+<div class="substack-news">
+  {
+    showSubscribe && (
+      <div class="substack-subscribe">
+        <h3 class="substack-subscribe__title">Newsletter on Substack</h3>
+        {hasSubstack ? (
+          <>
+            <p class="substack-subscribe__desc">
+              Brew guides, tasting notes, and coffee education straight to your inbox.
+            </p>
+            <form
+              class="substack-subscribe__form"
+              action={`${substackUrl}/subscribe`}
+              method="get"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <label for="substack-email" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+                Email address
+              </label>
+              <input
+                id="substack-email"
+                type="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="you@example.com"
+                class="substack-subscribe__input"
+              />
+              <button type="submit" class="substack-subscribe__button">
+                Subscribe
+              </button>
+            </form>
+            <p class="substack-subscribe__status">
+              Opens Substack to confirm your free subscription.
+            </p>
+          </>
+        ) : (
+          <p class="substack-subscribe__desc">
+            The Brew with Brad newsletter on Substack is coming soon. In the meantime, catch daily brewing notes on{' '}
+            <a href={siteSettings.instagramUrl} target="_blank" rel="noopener noreferrer">
+              Instagram ({siteSettings.instagramHandle})
+            </a>
+            .
+          </p>
+        )}
+      </div>
+    )
+  }
+
+  {
+    posts.length > 0 ? (
+      <ul class="substack-list">
+        {posts.map(post => (
+          <li class="substack-list__card">
+            {post.pubDate && (
+              <time class="substack-list__date" datetime={post.pubDate}>
+                {formatDate(post.pubDate)}
+              </time>
+            )}
+            <h3 class="substack-list__title">
+              <a href={post.link} target="_blank" rel="noopener noreferrer">
+                {post.title}
+              </a>
+            </h3>
+            {post.excerpt && <p class="substack-list__excerpt">{post.excerpt}</p>}
+          </li>
+        ))}
+      </ul>
+    ) : hasSubstack ? (
+      <div class="substack-empty">
+        No articles synced yet. Visit{' '}
+        <a href={substackUrl} target="_blank" rel="noopener noreferrer">
+          Brew with Brad on Substack
+        </a>{' '}
+        for the latest posts.
+      </div>
+    ) : null
+  }
+</div>

@@ -1,0 +1,16 @@
+{
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/brew_with_brad/",
+      "icon": "instagram",
+      "aria": "Follow Brew with Brad on Instagram"
+    },
+    {
+      "label": "#Substack",
+      "url": "",
+      "icon": "substack",
+      "aria": "Read Brew with Brad on Substack"
+    }
+  ]
+}

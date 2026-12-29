@@ -1,0 +1,127 @@
+backend:
+  name: github
+  branch: main
+  repo: d1sc0/brewwithbrad
+
+media_folder: 'src/assets/images'
+
+collections:
+  - name: 'mdx_pages'
+    label: 'Pages'
+    folder: 'src/content/pages'
+    create: true
+    slug: '{{slug}}'
+    extension: 'mdx'
+    format: 'yaml-frontmatter'
+    media_folder_relative: true
+    fields:
+      - { label: 'Title', name: 'title', widget: 'string' }
+      - { label: 'Slug', name: 'slug', widget: 'string' }
+      - { label: 'Date', name: 'pubDate', widget: 'datetime', required: false }
+      - { label: 'Description', name: 'description', widget: 'text', required: false }
+      - { label: 'Exclude from Crawlers (noindex)', name: 'noindex', widget: 'boolean', required: false }
+      - {
+          label: 'Feature Image',
+          name: 'featureImage',
+          widget: 'image',
+          required: false,
+          hint: 'Optional image for social sharing previews',
+        }
+      - { label: 'Body', name: 'body', widget: 'markdown' }
+
+  - name: 'gallery'
+    label: 'Photo Gallery'
+    media_folder: 'src/assets/images/gallery'
+    public_folder: '/src/assets/images/gallery'
+    files:
+      - file: 'src/content/photos.yaml'
+        label: 'Gallery Photos'
+        name: 'gallery_photos'
+        fields:
+          - { label: 'Page Title', name: 'title', widget: 'string', default: 'Gallery' }
+          - { label: 'Meta Description', name: 'description', widget: 'text', required: false }
+          - label: 'Photos'
+            name: 'photos'
+            widget: 'list'
+            summary: '{{fields.title}} ({{fields.category}})'
+            fields:
+              - { label: 'Image', name: 'src', widget: 'image' }
+              - { label: 'Title', name: 'title', widget: 'string', required: false }
+              - { label: 'Caption / Context', name: 'caption', widget: 'string', required: false }
+              - {
+                  label: 'Category',
+                  name: 'category',
+                  widget: 'select',
+                  options: ['Coffee', 'Barista', 'Education', 'Events', 'Other'],
+                  default: 'Coffee',
+                  required: false,
+                }
+              - { label: 'Camera / Gear', name: 'camera', widget: 'string', required: false }
+              - { label: 'Year / Date', name: 'date', widget: 'string', required: false }
+
+  - name: 'site_settings'
+    label: 'Site & Substack Settings'
+    files:
+      - file: 'src/content/site-settings.json'
+        label: 'Site Settings'
+        name: 'site_settings'
+        fields:
+          - { label: 'Site Title', name: 'siteTitle', widget: 'string' }
+          - { label: 'Tagline', name: 'tagline', widget: 'string' }
+          - { label: 'Default SEO Description', name: 'description', widget: 'text' }
+          - { label: 'Site URL', name: 'siteUrl', widget: 'string' }
+          - {
+              label: 'Substack URL',
+              name: 'substackUrl',
+              widget: 'string',
+              required: false,
+              hint: 'e.g. https://brewwithbrad.substack.com - leave blank until ready',
+            }
+          - { label: 'Contact Email', name: 'email', widget: 'string' }
+          - { label: 'Instagram Handle', name: 'instagramHandle', widget: 'string' }
+          - { label: 'Instagram URL', name: 'instagramUrl', widget: 'string' }
+
+  - name: 'navigation_main'
+    label: 'Main Site Menu'
+    files:
+      - file: 'src/content/main-nav.json'
+        label: 'Main Site Menu'
+        name: 'main_menu'
+        fields:
+          - label: 'Links'
+            name: 'links'
+            widget: 'list'
+            fields:
+              - { label: 'Label', name: 'label', widget: 'string' }
+              - { label: 'URL', name: 'url', widget: 'string' }
+              - { label: 'Icon', name: 'icon', widget: 'string', required: false }
+
+  - name: 'navigation_footer'
+    label: 'Footer Menu'
+    files:
+      - file: 'src/content/footer-nav.json'
+        label: 'Footer Menu'
+        name: 'footer_menu'
+        fields:
+          - label: 'Links'
+            name: 'links'
+            widget: 'list'
+            fields:
+              - { label: 'Label', name: 'label', widget: 'string' }
+              - { label: 'URL', name: 'url', widget: 'string' }
+
+  - name: 'social_links'
+    label: 'Social Links'
+    files:
+      - file: 'src/content/social-links.json'
+        label: 'Social Links'
+        name: 'social_links'
+        fields:
+          - label: 'Links'
+            name: 'links'
+            widget: 'list'
+            fields:
+              - { label: 'Label', name: 'label', widget: 'string' }
+              - { label: 'URL', name: 'url', widget: 'string' }
+              - { label: 'Icon', name: 'icon', widget: 'string' }
+              - { label: 'Aria Label', name: 'aria', widget: 'string' }

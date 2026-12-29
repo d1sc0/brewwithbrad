@@ -1,0 +1,18 @@
+---
+import MarkdownPageLayout from '../layouts/MarkdownPageLayout.astro';
+import { getEntry, render } from 'astro:content';
+import '../styles/about.css';
+
+const about = await getEntry('pages', 'about');
+const { Content } = about ? await render(about) : { Content: null };
+const pageMeta = {
+  title: about?.data.title || 'About',
+  description: about?.data.description,
+};
+---
+
+<MarkdownPageLayout frontmatter={about?.data} pageMeta={pageMeta}>
+  <div class="about-page-content">
+    {Content && <Content />}
+  </div>
+</MarkdownPageLayout>
