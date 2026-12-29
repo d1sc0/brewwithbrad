@@ -179,9 +179,7 @@
   color: #f3efe9;
 }
 
-.lightbox__caption,
-.lightbox__camera,
-.lightbox__date {
+.lightbox__caption {
   margin: 0;
   font-size: 0.85rem;
   color: rgba(243, 239, 233, 0.78);

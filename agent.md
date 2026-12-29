@@ -6,7 +6,7 @@
 - Sveltia CMS integration at `/admin/` (`public/admin/config.yaml`)
 - Modular, mobile-first CSS with BEM naming in `src/styles/`
 - Build-time Substack RSS sync (`src/scripts/sync-substack.mjs`)
-- Photo gallery with build-time EXIF extraction (`src/components/PhotoGallery.astro`)
+- Photo gallery with masonry grid and lightbox (`src/components/PhotoGallery.astro`)
 - Deploys to Firebase Hosting (`brewwithbrad` / project number `724597637481`) via GitHub Actions
 
 ## Markdown Frontmatter Convention

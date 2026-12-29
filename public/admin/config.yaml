@@ -56,8 +56,6 @@ collections:
                   default: 'Coffee',
                   required: false,
                 }
-              - { label: 'Camera / Gear', name: 'camera', widget: 'string', required: false }
-              - { label: 'Year / Date', name: 'date', widget: 'string', required: false }
 
   - name: 'site_settings'
     label: 'Site & Substack Settings'
