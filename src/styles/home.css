@@ -9,10 +9,6 @@
   margin-bottom: 2rem;
 }
 
-.home-hero__media {
-  order: -1;
-}
-
 .home-hero__img {
   width: 100%;
   height: auto;
@@ -119,9 +115,5 @@
     grid-template-columns: 1.25fr 0.85fr;
     gap: 2.5rem;
     padding: 2.5rem 0 2.5rem;
-  }
-
-  .home-hero__media {
-    order: 0;
   }
 }
