@@ -34,6 +34,17 @@ const personEntity = {
   alternateName: 'Brew with Brad',
   url: siteURL,
   jobTitle: 'Speciality Coffee Educator & Barista',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Seventh Seal',
+    url: 'https://www.seventhseal.uk/',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Dorchester',
+    addressRegion: 'Dorset',
+    addressCountry: 'UK',
+  },
   email: `mailto:${siteSettings.email}`,
   sameAs,
 };
