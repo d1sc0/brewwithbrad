@@ -19,6 +19,7 @@
     "@astrojs/mdx": "^6.0.3",
     "@astrojs/sitemap": "^3.7.3",
     "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/montserrat": "^6.0.1",
     "@sveltia/cms": "0.152.5",
     "astro": "^6.4.6",
     "astro-icon": "1.1.5",
