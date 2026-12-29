@@ -4,19 +4,34 @@ slug: home
 description: Speciality coffee educator - Brew better, Know better - enjoy better.
 ---
 
+import { Image } from 'astro:assets';
+import bradBarista from '../../assets/images/gallery/SJM50058.jpg';
 import SubstackNews from '../../components/SubstackNews.astro';
 import SocialLinks from '../../components/SocialLinks.astro';
 import ObfuscatedEmail from '../../components/ObfuscatedEmail.astro';
 
 <section class="home-hero">
-  <p class="home-hero__eyebrow">Speciality coffee educator</p>
-  <h1 class="home-hero__title">Brew with Brad</h1>
-  <p class="home-hero__tagline">
-    Brew better, Know better - enjoy better.
-  </p>
-  <div class="home-hero__actions">
-    <a href="/about/" class="home-hero__cta">About Brad</a>
-    <a href="/gallery/" class="home-hero__cta home-hero__cta--secondary">View Gallery</a>
+  <div class="home-hero__content">
+    <p class="home-hero__eyebrow">Speciality coffee educator</p>
+    <h1 class="home-hero__title">Brew with Brad</h1>
+    <p class="home-hero__tagline">
+      Brew better, Know better - enjoy better.
+    </p>
+    <div class="home-hero__actions">
+      <a href="/about/" class="home-hero__cta">About Brad</a>
+      <a href="/gallery/" class="home-hero__cta home-hero__cta--secondary">View Gallery</a>
+    </div>
+  </div>
+  <div class="home-hero__media">
+    <Image
+      src={bradBarista}
+      alt="Brad smiling behind the espresso bar beside a coffee grinder"
+      widths={[400, 700, 1000]}
+      sizes="(min-width: 768px) and (orientation: landscape) 340px, calc(100vw - 2.2rem)"
+      class="home-hero__img"
+      loading="eager"
+      fetchpriority="high"
+    />
   </div>
 </section>
 
