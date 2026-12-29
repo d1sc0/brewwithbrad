@@ -118,7 +118,13 @@ nav.main-nav .links-list.is-active {
     grid-template-columns: auto 1fr;
     grid-template-areas: 'brand links';
     padding: 1.25rem 2rem;
-    gap: 2rem;
+    gap: 1.5rem;
+  }
+
+  nav.main-nav .brand__title {
+    font-size: clamp(1.25rem, 1rem + 0.7vw, 1.6rem);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
   }
 
   nav.main-nav .burger {
@@ -137,6 +143,6 @@ nav.main-nav .links-list.is-active {
     justify-content: flex-end;
     align-items: center;
     padding: 0;
-    gap: 1.5rem;
+    gap: 1.15rem;
   }
 }
