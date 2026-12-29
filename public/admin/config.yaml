@@ -43,19 +43,11 @@ collections:
           - label: 'Photos'
             name: 'photos'
             widget: 'list'
-            summary: '{{fields.title}} ({{fields.category}})'
+            summary: '{{fields.title}}'
             fields:
               - { label: 'Image', name: 'src', widget: 'image' }
               - { label: 'Title', name: 'title', widget: 'string', required: false }
               - { label: 'Caption / Context', name: 'caption', widget: 'string', required: false }
-              - {
-                  label: 'Category',
-                  name: 'category',
-                  widget: 'select',
-                  options: ['Coffee', 'Barista', 'Education', 'Events', 'Other'],
-                  default: 'Coffee',
-                  required: false,
-                }
 
   - name: 'site_settings'
     label: 'Site & Substack Settings'

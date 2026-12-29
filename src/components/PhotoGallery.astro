@@ -8,13 +8,11 @@ import '../styles/photos.css';
 
 interface Props {
   manifest?: string;
-  showFilters?: boolean;
   enableDeepLinking?: boolean;
 }
 
 const {
   manifest = 'src/content/photos.yaml',
-  showFilters = true,
   enableDeepLinking = true,
 } = Astro.props;
 
@@ -23,7 +21,6 @@ interface PhotoItem {
   title?: string;
   alt?: string;
   caption?: string;
-  category?: string;
   slug?: string;
 }
 
@@ -40,7 +37,6 @@ interface ResolvedPhoto {
   title: string;
   alt: string;
   caption: string;
-  category: string;
 }
 
 const imageModules = import.meta.glob(
@@ -128,16 +124,9 @@ const resolvedPhotos: ResolvedPhoto[] = (photosData.photos || [])
       title: p.title || '',
       alt: p.alt || p.title || 'Brew with Brad photograph',
       caption: p.caption || '',
-      category: p.category || 'Other',
     };
   })
   .filter((p): p is ResolvedPhoto => p !== null);
-
-const PREFERRED_ORDER = ['Coffee', 'Barista', 'Education', 'Events', 'Other'];
-const activeCategories = new Set(resolvedPhotos.map(p => p.category).filter(Boolean));
-const orderedCategories = PREFERRED_ORDER.filter(cat => activeCategories.has(cat));
-const otherActive = Array.from(activeCategories).filter(c => !PREFERRED_ORDER.includes(c));
-const categories = ['All', ...orderedCategories, ...otherActive];
 ---
 
 <div class="photo-gallery-wrapper" data-deep-linking={enableDeepLinking ? 'true' : 'false'}>
@@ -153,27 +142,12 @@ const categories = ['All', ...orderedCategories, ...otherActive];
       </div>
     ) : (
       <>
-        {showFilters && categories.length > 2 && (
-          <nav class="photos-filters" aria-label="Filter photos by category">
-            {categories.map((cat, idx) => (
-              <button
-                type="button"
-                class={`filter-btn ${idx === 0 ? 'active' : ''}`}
-                data-filter={cat === 'All' ? '*' : cat}
-              >
-                {cat}
-              </button>
-            ))}
-          </nav>
-        )}
-
         <div class="photos-masonry" id="photos-grid">
           {resolvedPhotos.map(photo => (
             <button
               type="button"
               class="photo-item"
               id={`photo-${photo.slug}`}
-              data-category={photo.category}
               data-index={photo.index}
               data-slug={photo.slug}
               data-title={photo.title}
@@ -243,7 +217,6 @@ const categories = ['All', ...orderedCategories, ...otherActive];
   function setupGallery() {
     const wrapper = document.querySelector('.photo-gallery-wrapper');
     const grid = document.getElementById('photos-grid');
-    const filterBtns = document.querySelectorAll('.filter-btn');
     const photoItems = Array.from(document.querySelectorAll<HTMLElement>('.photo-item'));
     const lightbox = document.getElementById('photo-lightbox') as HTMLDialogElement | null;
     const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
@@ -258,7 +231,6 @@ const categories = ['All', ...orderedCategories, ...otherActive];
     if (!grid || !lightbox || !lightboxImg) return;
 
     const deepLinkingEnabled = wrapper?.getAttribute('data-deep-linking') === 'true';
-    let currentVisibleItems = [...photoItems];
     let currentIndex = 0;
 
     function updateUrlHash(slug: string) {
@@ -273,29 +245,10 @@ const categories = ['All', ...orderedCategories, ...otherActive];
       }
     }
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.getAttribute('data-filter') || '*';
-        currentVisibleItems = [];
-        photoItems.forEach(item => {
-          const category = item.getAttribute('data-category');
-          if (filter === '*' || category === filter) {
-            item.classList.remove('hidden');
-            currentVisibleItems.push(item);
-          } else {
-            item.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    function openLightbox(indexInVisible: number) {
-      if (indexInVisible < 0 || indexInVisible >= currentVisibleItems.length) return;
-      currentIndex = indexInVisible;
-      const item = currentVisibleItems[currentIndex];
+    function openLightbox(index: number) {
+      if (index < 0 || index >= photoItems.length) return;
+      currentIndex = index;
+      const item = photoItems[currentIndex];
 
       const fullSrc = item.getAttribute('data-src') || '';
       const title = item.getAttribute('data-title') || '';
@@ -319,7 +272,7 @@ const categories = ['All', ...orderedCategories, ...otherActive];
         lightboxOverlay.style.display = hasText ? 'flex' : 'none';
       }
       if (lightboxCounter) {
-        lightboxCounter.textContent = `${currentIndex + 1} / ${currentVisibleItems.length}`;
+        lightboxCounter.textContent = `${currentIndex + 1} / ${photoItems.length}`;
       }
 
       if (!lightbox!.open) {
@@ -329,20 +282,17 @@ const categories = ['All', ...orderedCategories, ...otherActive];
     }
 
     function showPrev() {
-      if (currentVisibleItems.length <= 1) return;
-      openLightbox((currentIndex - 1 + currentVisibleItems.length) % currentVisibleItems.length);
+      if (photoItems.length <= 1) return;
+      openLightbox((currentIndex - 1 + photoItems.length) % photoItems.length);
     }
 
     function showNext() {
-      if (currentVisibleItems.length <= 1) return;
-      openLightbox((currentIndex + 1) % currentVisibleItems.length);
+      if (photoItems.length <= 1) return;
+      openLightbox((currentIndex + 1) % photoItems.length);
     }
 
-    photoItems.forEach(item => {
-      item.addEventListener('click', () => {
-        const visibleIdx = currentVisibleItems.indexOf(item);
-        if (visibleIdx >= 0) openLightbox(visibleIdx);
-      });
+    photoItems.forEach((item, idx) => {
+      item.addEventListener('click', () => openLightbox(idx));
     });
 
     lightboxClose?.addEventListener('click', () => lightbox.close());
@@ -379,15 +329,12 @@ const categories = ['All', ...orderedCategories, ...otherActive];
       const rawHash = window.location.hash.replace(/^#/, '').toLowerCase();
       if (!rawHash) return;
 
-      const targetItem = photoItems.find(item => {
+      const idx = photoItems.findIndex(item => {
         const slug = item.getAttribute('data-slug')?.toLowerCase();
         return slug === rawHash || item.id === `photo-${rawHash}` || item.id === rawHash;
       });
 
-      if (targetItem) {
-        const visibleIdx = currentVisibleItems.indexOf(targetItem);
-        if (visibleIdx >= 0) openLightbox(visibleIdx);
-      }
+      if (idx >= 0) openLightbox(idx);
     }
 
     handleHashChange();

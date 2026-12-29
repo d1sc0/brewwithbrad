@@ -4,56 +4,42 @@ photos:
   - src: /src/assets/images/gallery/SJM50058.jpg
     title: Brad at the grinder
     alt: Brad smiling behind the espresso bar beside a coffee grinder
-    category: Barista
   - src: /src/assets/images/gallery/SJM59783.jpg
     title: Coffee tasting workshop
     alt: Brad leading a speciality coffee tasting session for a seated group
-    category: Education
   - src: /src/assets/images/gallery/SJM50080.jpg
     title: Cortado pour
     alt: Close-up of steamed milk being poured into a glass cortado
-    category: Coffee
   - src: /src/assets/images/gallery/SJM50298.jpg
     title: Gooseneck pour-over
     alt: Pouring hot water from a gooseneck kettle into a red V60 dripper over a glass beaker
-    category: Coffee
   - src: /src/assets/images/gallery/SJM50130.jpg
     title: Dialled in behind the bar
     alt: Brad pouring milk into a glass in front of the grinder
-    category: Barista
   - src: /src/assets/images/gallery/SJM59860.jpg
     title: Flavour wheel walkthrough
     alt: Brad explaining coffee tasting notes with a flavour wheel to workshop guests
-    category: Education
   - src: /src/assets/images/gallery/SJM59665.jpg
     title: Pour-over lineup
     alt: Four V60 drippers on glass beakers and digital scales lined up on a wooden bar
-    category: Coffee
   - src: /src/assets/images/gallery/SJM59983.jpg
     title: Explaining extraction
     alt: Brad speaking to workshop attendees beside a row of pour-over drippers
-    category: Education
   - src: /src/assets/images/gallery/SJM50197.jpg
     title: Tasting notes at the bar
     alt: Brad holding a cup in profile beside the espresso machine and pour-over station
-    category: Barista
   - src: /src/assets/images/gallery/SJM50100.jpg
     title: Prepared for brewing
     alt: Three V60 drippers with paper filters and flavour wheels ready for a group tasting
-    category: Education
   - src: /src/assets/images/gallery/SJM59936.jpg
     title: Roasted coffee beans
     alt: Close-up of whole roasted speciality coffee beans in a white tasting cup
-    category: Coffee
   - src: /src/assets/images/gallery/SJM50304.jpg
     title: Brewed filter flight
     alt: Three brewed pour-over coffees in glass beakers on digital scales
-    category: Coffee
   - src: /src/assets/images/gallery/SJM59962.jpg
     title: La Marzocco espresso bar
     alt: Ceramic cups stacked atop a stainless steel La Marzocco espresso machine
-    category: Coffee
   - src: /src/assets/images/gallery/SJM50327.jpg
     title: Cupping and tasting
     alt: Workshop attendees tasting and discussing brewed coffee around the table
-    category: Education
