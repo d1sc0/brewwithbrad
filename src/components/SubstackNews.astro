@@ -49,32 +49,14 @@ function formatDate(dateStr: string): string {
             <p class="substack-subscribe__desc">
               Brew guides, tasting notes, and coffee education straight to your inbox.
             </p>
-            <form
-              class="substack-subscribe__form"
-              action={`${substackUrl}/subscribe`}
-              method="get"
+            <a
+              href={`${substackUrl}/subscribe`}
               target="_blank"
               rel="noopener noreferrer"
+              class="substack-subscribe__button"
             >
-              <label for="substack-email" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
-                Email address
-              </label>
-              <input
-                id="substack-email"
-                type="email"
-                name="email"
-                required
-                autocomplete="email"
-                placeholder="you@example.com"
-                class="substack-subscribe__input"
-              />
-              <button type="submit" class="substack-subscribe__button">
-                Subscribe
-              </button>
-            </form>
-            <p class="substack-subscribe__status">
-              Opens Substack to confirm your free subscription.
-            </p>
+              Subscribe on Substack
+            </a>
           </>
         ) : (
           <p class="substack-subscribe__desc">

@@ -18,52 +18,25 @@
   font-size: 0.95rem;
 }
 
-.substack-subscribe__form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  max-width: 32rem;
-}
-
-.substack-subscribe__input {
-  width: 100%;
-  padding: 0.7rem 0.95rem;
-  font-family: inherit;
-  font-size: 0.95rem;
-  color: var(--color-text);
-  background-color: var(--color-page);
-  border: 1.5px solid var(--color-line);
-  border-radius: 8px;
-}
-
-.substack-subscribe__input:focus {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 1px;
-  border-color: var(--color-accent);
-}
-
 .substack-subscribe__button {
-  padding: 0.7rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1.25rem;
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--color-page);
   background-color: var(--color-text);
-  border: none;
   border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .substack-subscribe__button:hover,
 .substack-subscribe__button:focus-visible {
   background-color: var(--color-accent);
-}
-
-.substack-subscribe__status {
-  margin: 0.6rem 0 0 0;
-  font-size: 0.85rem;
-  color: var(--color-muted);
+  color: var(--color-page);
+  transform: translateY(-1px);
 }
 
 .substack-list {
@@ -126,18 +99,6 @@
 }
 
 @media (min-width: 768px) and (orientation: landscape) {
-  .substack-subscribe__form {
-    flex-direction: row;
-  }
-
-  .substack-subscribe__input {
-    flex: 1;
-  }
-
-  .substack-subscribe__button {
-    flex-shrink: 0;
-  }
-
   .substack-list {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
