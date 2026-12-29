@@ -50,14 +50,13 @@ const fallbackText = `${user} [at] ${domain.replace('.', ' [dot] ')}`;
     font-size: 0.95rem;
     font-weight: 500;
     line-height: 1.2;
-    color: var(--color-link);
+    color: var(--color-text);
     text-decoration: none;
     padding: 0.55rem 0.9rem;
-    border: 1.5px solid var(--color-link);
+    border: 1.5px solid var(--color-line);
     border-radius: 8px;
     background-color: var(--color-surface);
     transition:
-      background-color 0.15s ease,
       color 0.15s ease,
       border-color 0.15s ease,
       transform 0.15s ease;
@@ -65,23 +64,16 @@ const fallbackText = `${user} [at] ${domain.replace('.', ' [dot] ')}`;
 
   .obfuscated-email:hover,
   .obfuscated-email:focus-visible {
-    background-color: var(--color-link);
-    color: var(--color-page);
+    color: var(--color-accent);
+    border-color: var(--color-accent);
     text-decoration: none;
     transform: translateY(-1px);
-  }
-
-  .obfuscated-email:hover .obfuscated-email__icon,
-  .obfuscated-email:focus-visible .obfuscated-email__icon {
-    color: var(--color-page);
   }
 
   .obfuscated-email__icon {
     width: 1.15rem;
     height: 1.15rem;
     flex-shrink: 0;
-    color: var(--color-link);
-    transition: color 0.15s ease;
   }
 
   .obfuscated-email__text {
