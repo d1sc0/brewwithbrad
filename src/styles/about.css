@@ -2,3 +2,7 @@
 .about-page-content {
   margin-bottom: 2rem;
 }
+
+.about-page-content li {
+  margin-bottom: 0.75rem;
+}
