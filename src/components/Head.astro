@@ -72,6 +72,16 @@ const jsonLd =
   <meta charset="utf-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href={canonicalUrl} />
+  {
+    siteSettings.substackUrl && siteSettings.substackUrl.startsWith('http') && (
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title={siteSettings.siteTitle}
+        href={`${siteSettings.substackUrl.replace(/\/+$/, '')}/feed`}
+      />
+    )
+  }
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="generator" content={Astro.generator} />
