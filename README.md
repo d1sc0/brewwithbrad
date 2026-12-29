@@ -10,7 +10,7 @@ Built with [Astro](https://astro.build/), [Sveltia CMS](https://github.com/svelt
 - **Substack Integration**: Build-time RSS sync (`src/scripts/sync-substack.mjs`) and Substack subscription form (`src/components/SubstackNews.astro`).
 - **Photo Gallery**: Masonry grid with an accessible native `<dialog>` lightbox (`src/components/PhotoGallery.astro`).
 - **SEO & Accessibility**: Canonical URLs, OpenGraph/Twitter tags, JSON-LD structured data, sitemap generation, and obfuscated email links.
-- **Minimalist Design**: Mobile-first modular CSS with light/dark mode toggle and Inter Variable typography.
+- **Minimalist Design**: Mobile-first modular CSS with Inter Variable typography.
 
 ## Local Development
 

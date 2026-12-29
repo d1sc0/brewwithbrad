@@ -4,11 +4,6 @@
     { "label": "News", "url": "/news/" },
     { "label": "Gallery", "url": "/gallery/" },
     { "label": "Contact", "url": "/contact/" },
-    {
-      "label": "Instagram",
-      "url": "https://www.instagram.com/brew_with_brad/",
-      "icon": "instagram"
-    },
-    { "label": "Dark Mode", "url": "#", "icon": "moon" }
+    { "label": "Instagram", "url": "https://www.instagram.com/brew_with_brad/" }
   ]
 }

@@ -20,16 +20,6 @@ html {
   --color-accent: #b4532a;
 }
 
-body.dark-mode {
-  --color-page: #161412;
-  --color-text: #f3efe9;
-  --color-muted: #b3aaa0;
-  --color-line: #2a2521;
-  --color-surface: #1e1b18;
-  --color-link: #e0a97b;
-  --color-accent: #d97745;
-}
-
 body {
   position: relative;
   background-color: var(--color-page);

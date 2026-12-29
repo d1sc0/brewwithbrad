@@ -6,7 +6,7 @@ This project follows the modular CSS and BEM conventions established in `hellost
 
 - **Modular CSS:** Each major component or layout has its own CSS file in `src/styles/`.
 - **BEM Naming:** Classes follow `Block__Element--Modifier` (e.g. `.substack-list__card`, `.home-hero__cta--secondary`).
-- **Variables & Custom Properties:** All colors are defined as CSS variables on `:root` and `body.dark-mode` in `src/styles/global.css`.
+- **Variables & Custom Properties:** All colors are defined as CSS variables on `:root` in `src/styles/global.css`.
 - **Typography:** Uses `@fontsource-variable/inter` for clean, minimalist readability.
 
 ## File Structure
