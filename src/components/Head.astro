@@ -112,7 +112,7 @@ const jsonLd =
       basic: {
         title,
         type: 'website',
-        image: `${siteURL}/favicon.svg`,
+        image: `${siteURL}/social-preview.jpg`,
       },
       optional: {
         description,
@@ -120,9 +120,18 @@ const jsonLd =
       },
     }}
     twitter={{
-      card: 'summary',
+      card: 'summary_large_image',
       title,
+      image: `${siteURL}/social-preview.jpg`,
       description,
     }}
   />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content={`${title} social preview image`} />
+  <meta name="twitter:image:width" content="1200" />
+  <meta name="twitter:image:height" content="630" />
+  <meta name="twitter:image:type" content="image/jpeg" />
+  <meta name="twitter:image:alt" content={`${title} social preview image`} />
 </head>
