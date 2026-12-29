@@ -98,6 +98,19 @@
   font-size: 0.95rem;
 }
 
+.substack-more {
+  margin: 1.25rem 0 0 0;
+  font-size: 0.95rem;
+}
+
+.substack-more a {
+  text-decoration: none;
+}
+
+.substack-more a:hover {
+  text-decoration: underline;
+}
+
 @media (min-width: 768px) and (orientation: landscape) {
   .substack-list {
     grid-template-columns: repeat(2, 1fr);

@@ -6,6 +6,7 @@ import substackData from '../data/substack.json';
 interface Props {
   limit?: number;
   showSubscribe?: boolean;
+  showMoreLink?: boolean;
 }
 
 interface SubstackPost {
@@ -15,7 +16,7 @@ interface SubstackPost {
   excerpt?: string;
 }
 
-const { limit, showSubscribe = true } = Astro.props as Props;
+const { limit, showSubscribe = true, showMoreLink = false } = Astro.props as Props;
 
 const substackUrl = (siteSettings.substackUrl || '').trim().replace(/\/+$/, '');
 const hasSubstack = substackUrl.startsWith('http');
@@ -73,23 +74,32 @@ function formatDate(dateStr: string): string {
 
   {
     posts.length > 0 ? (
-      <ul class="substack-list">
-        {posts.map(post => (
-          <li class="substack-list__card">
-            {post.pubDate && (
-              <time class="substack-list__date" datetime={post.pubDate}>
-                {formatDate(post.pubDate)}
-              </time>
-            )}
-            <h3 class="substack-list__title">
-              <a href={post.link} target="_blank" rel="noopener noreferrer">
-                {post.title}
-              </a>
-            </h3>
-            {post.excerpt && <p class="substack-list__excerpt">{post.excerpt}</p>}
-          </li>
-        ))}
-      </ul>
+      <>
+        <ul class="substack-list">
+          {posts.map(post => (
+            <li class="substack-list__card">
+              {post.pubDate && (
+                <time class="substack-list__date" datetime={post.pubDate}>
+                  {formatDate(post.pubDate)}
+                </time>
+              )}
+              <h3 class="substack-list__title">
+                <a href={post.link} target="_blank" rel="noopener noreferrer">
+                  {post.title}
+                </a>
+              </h3>
+              {post.excerpt && <p class="substack-list__excerpt">{post.excerpt}</p>}
+            </li>
+          ))}
+        </ul>
+        {showMoreLink && hasSubstack && allPosts.length > posts.length && (
+          <p class="substack-more">
+            <a href={substackUrl} target="_blank" rel="noopener noreferrer">
+              More posts on Substack &rarr;
+            </a>
+          </p>
+        )}
+      </>
     ) : hasSubstack ? (
       <div class="substack-empty">
         No articles synced yet. Visit{' '}
